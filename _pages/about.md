@@ -10,7 +10,7 @@ redirect_from:
 ---
 
 
-<img src="/images/apple高管照.png" alt="Nan Li portrait" class="align-right" style="width: 240px; max-width: 42%; height: auto; border-radius: 10px;" />
+![Nan Li portrait](/images/apple高管照.png){: .align-right width="240px"}
 
 
 👨🏻‍💻I am currently focusing on the field of machine learning, specifically researching the collaborative use of large and small models and personalized enhancement techniques for small models.
