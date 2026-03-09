@@ -10,7 +10,7 @@ redirect_from:
 ---
 
 
-![Nan Li portrait](/images/apple高管照.png){: .align-right width="240px"}
+![Nan Li portrait](/images/apple高管照.png){: .align-right width="180px"}
 
 
 👨🏻‍💻I am currently focusing on the field of machine learning, specifically researching the collaborative use of large and small models and personalized enhancement techniques for small models.
