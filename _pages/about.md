@@ -52,12 +52,12 @@ About Me
 
 💪🏽I often go to the gym and enjoy playing basketball🏀 and running🏃.
 
-💕I enjoy K-pop and my favorite girl group is TWICE. As for my favorite idols, I admire Nayeon, Tzuyu, Mina, Sana, Yeji.
+💕I enjoy K-pop and my favorite girl group is TWICE. As for my favorite idols, I admire Nayeon, Tzuyu, Mina, Sana, Yeji, Sullyoon.
 
 🇰🇷In my spare time, I am learning Korean. 여가 시간에 저는 한국어를 배우고 있습니다.
 
-🎬I love watching TV shows. Recently, I have finished watching the American series Stranger Things and the Korean drama Anna.
+🎬I love watching TV shows. Recently, I have finished watching the American series Stranger Things and the Korean drama Can This Love Be Translated? and Anna.
 
-👾In my free time, I enjoy playing games, particularly League of Legends🎮, Battlefield V, and Battlefield 1, among others.
+👾In my free time, I enjoy playing games, particularly League of Legends🎮, Battlefield V, and Cybertruck 2077, among others.
 
 📚I enjoy reading and I have an interest in books related to literature, politics, and philosophy.
