@@ -1,4 +1,5 @@
 import { posts } from '@/app/data';
+import { legacyMarkdown } from '@/app/legacy-content';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 
@@ -7,7 +8,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const term = (params.q || '').trim().toLowerCase();
   const topic = params.topic || '';
   const results = posts.filter((post) => {
-    const haystack = [post.title, post.summary, post.topic, ...post.tags].join(' ').toLowerCase();
+    const haystack = [post.title, post.summary, post.topic, ...post.tags, legacyMarkdown[post.slug] || ''].join(' ').toLowerCase();
     return (!term || haystack.includes(term)) && (!topic || post.topic === topic);
   });
   return (

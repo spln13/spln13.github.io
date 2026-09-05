@@ -4,11 +4,17 @@ import { SiteHeader } from '@/components/SiteHeader';
 export default function AboutPage() {
   return (
     <main><SiteHeader active="about" />
-      <section className="about-page">
-        <div><p className="kicker">ABOUT ME</p><h1>写代码，也记录<br />代码之外的生活。</h1></div>
-        <div className="about-copy"><p className="about-lead">你好，我是一名后端工程师。</p><p>我主要使用 Golang 和 Python，喜欢把复杂问题拆成朴素、可靠的系统。这个网站是我的长期数字花园：技术文章会持续修订，生活记录则尽量保留它发生时的样子。</p><p>如果你也在研究数据库、分布式系统、开发工具，或者只是想聊聊一本好书，欢迎来信。</p><a className="primary-action" href="mailto:hello@example.com">给我写信 <span>↗</span></a></div>
-        <aside className="about-facts"><div><strong>42</strong><span>文章</span></div><div><strong>3</strong><span>专题</span></div><div><strong>∞</strong><span>好奇心</span></div></aside>
-      </section><SiteFooter />
+      <section className="profile-hero">
+        <div className="profile-photo"><img src="/images/nan-li.jpg" alt="Nan Li 肖像" /></div>
+        <div className="profile-title"><p className="kicker">ABOUT NAN LI</p><h1>后端工程、推荐系统，<br />以及持续生长的好奇心。</h1><p>主要使用 Golang，也熟悉 Python 与 C++。目前关注推荐系统架构，以及大、小模型协同与小模型个性化增强。</p><a className="text-action" href="https://github.com/spln13">GitHub @spln13 <span>↗</span></a></div>
+      </section>
+      <section className="profile-sections">
+        <div className="profile-section"><p className="profile-label">EDUCATION</p><div className="profile-timeline"><article><span>2023 — 2026</span><h2>华东师范大学</h2><p>软件工程 · 硕士</p></article><article><span>2019 — 2023</span><h2>北京化工大学</h2><p>计算机科学与技术 · 本科</p></article></div></div>
+        <div className="profile-section"><p className="profile-label">EXPERIENCE</p><div className="profile-timeline"><article><span>2025</span><h2>ByteDance</h2><p>参与抖音社交与创作工具推荐系统的架构设计和优化，并获得转正 Offer。</p></article><article><span>2024 — 2025</span><h2>TikTok</h2><p>负责 TikTok 本地生活业务的后端开发。</p></article><article><span>2024</span><h2>哔哩哔哩</h2><p>参与面向监管的数据报送系统开发与维护。</p></article></div></div>
+        <div className="profile-section profile-personal"><p className="profile-label">OFF THE CLOCK</p><div><h2>球场、音乐、韩语和书。</h2><p>喜欢健身、篮球与跑步，是 TWICE 的听众，也在学习韩语。空闲时会看剧、玩游戏，并阅读文学、政治与哲学。</p><img src="/images/nan-sunset.jpg" alt="Nan Li 在夕阳下的生活照片" /></div></div>
+      </section>
+      <aside className="about-facts profile-facts"><div><strong>9</strong><span>篇旧站文章</span></div><div><strong>3</strong><span>内容专题</span></div><div><strong>Go</strong><span>主要语言</span></div></aside>
+      <SiteFooter />
     </main>
   );
 }
