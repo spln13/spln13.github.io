@@ -1,12 +1,16 @@
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { getSettings } from '@/lib/api';
 
-export default function AboutPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function AboutPage() {
+  const settings = await getSettings();
   return (
     <main><SiteHeader active="about" />
       <section className="profile-hero">
         <div className="profile-photo"><img src="/images/nan-li.jpg" alt="Nan Li 肖像" /></div>
-        <div className="profile-title"><p className="kicker">ABOUT NAN LI</p><h1>后端工程、推荐系统，<br />以及持续生长的好奇心。</h1><p>主要使用 Golang，也熟悉 Python 与 C++。目前关注推荐系统架构，以及大、小模型协同与小模型个性化增强。</p><a className="text-action" href="https://github.com/spln13">GitHub @spln13 <span>↗</span></a></div>
+        <div className="profile-title"><p className="kicker">ABOUT {settings.authorName.toUpperCase()}</p><h1>后端工程、推荐系统，<br />以及持续生长的好奇心。</h1><p>{settings.authorBio}</p>{settings.githubUrl && <a className="text-action" href={settings.githubUrl}>GitHub @spln13 <span>↗</span></a>}</div>
       </section>
       <section className="profile-sections">
         <div className="profile-section"><p className="profile-label">EDUCATION</p><div className="profile-timeline"><article><span>2023 — 2026</span><h2>华东师范大学</h2><p>软件工程 · 硕士</p></article><article><span>2019 — 2023</span><h2>北京化工大学</h2><p>计算机科学与技术 · 本科</p></article></div></div>

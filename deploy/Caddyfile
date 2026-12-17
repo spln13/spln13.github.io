@@ -5,10 +5,16 @@
     X-Content-Type-Options "nosniff"
     X-Frame-Options "DENY"
     Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy "default-src 'self'; img-src 'self' https: data:; media-src 'self' https: blob:; frame-src https://open.spotify.com https://music.apple.com https://embed.music.apple.com https://music.163.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'"
     -Server
   }
 
   handle /api/* {
+    reverse_proxy api:8080
+  }
+
+  handle /media/* {
     reverse_proxy api:8080
   }
 

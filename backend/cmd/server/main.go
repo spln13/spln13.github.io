@@ -10,15 +10,13 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"sidenotes/backend/internal/dbconfig"
 	"sidenotes/backend/internal/httpapi"
+	"sidenotes/backend/migrations"
 )
 
 func main() {
-	databaseURL := os.Getenv("DATABASE_URL")
-	if databaseURL == "" {
-		slog.Error("DATABASE_URL is required")
-		os.Exit(1)
-	}
+	databaseURL := dbconfig.URL()
 
 	pool, err := pgxpool.New(context.Background(), databaseURL)
 	if err != nil {
@@ -33,10 +31,25 @@ func main() {
 		slog.Error("ping database", "error", err)
 		os.Exit(1)
 	}
+	migrationCtx, migrationCancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer migrationCancel()
+	if err := migrations.Apply(migrationCtx, pool); err != nil {
+		slog.Error("apply database migrations", "error", err)
+		os.Exit(1)
+	}
+	if err := httpapi.EnsureInitialAdmin(migrationCtx, pool, os.Getenv("ADMIN_INITIAL_EMAIL"), os.Getenv("ADMIN_INITIAL_PASSWORD")); err != nil {
+		slog.Error("initialize admin", "error", err)
+		os.Exit(1)
+	}
 
 	server := &http.Server{
-		Addr:              envOr("HTTP_ADDR", ":8080"),
-		Handler:           httpapi.New(pool, os.Getenv("ADMIN_BOOTSTRAP_TOKEN")),
+		Addr: envOr("HTTP_ADDR", ":8080"),
+		Handler: httpapi.New(pool, httpapi.Config{
+			MediaDir:      envOr("MEDIA_DIR", "./data/media"),
+			PublicBaseURL: os.Getenv("PUBLIC_BASE_URL"),
+			AppSecret:     os.Getenv("APP_SECRET"),
+			SecureCookies: envOr("COOKIE_SECURE", "true") != "false",
+		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,

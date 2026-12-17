@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-sidenotes}
@@ -8,7 +8,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql/data
-      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -20,21 +19,47 @@ services:
     build: ./backend
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-sidenotes}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sidenotes}?sslmode=disable
-      ADMIN_BOOTSTRAP_TOKEN: ${ADMIN_BOOTSTRAP_TOKEN:?set ADMIN_BOOTSTRAP_TOKEN}
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:-sidenotes}
+      PGUSER: ${POSTGRES_USER:-sidenotes}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      ADMIN_INITIAL_EMAIL: ${ADMIN_INITIAL_EMAIL:-}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET}
+      PUBLIC_BASE_URL: https://${SITE_DOMAIN}
+      MEDIA_DIR: /data/media
+      COOKIE_SECURE: "true"
+    volumes:
+      - media-data:/data/media
     depends_on:
       postgres:
         condition: service_healthy
     networks: [internal]
 
   web:
-    image: node:22-alpine
+    build: .
     restart: unless-stopped
-    working_dir: /app
-    command: ["npm", "run", "start"]
-    volumes:
-      - ./:/app:ro
+    environment:
+      API_INTERNAL_URL: http://api:8080
+      PUBLIC_BASE_URL: https://${SITE_DOMAIN}
     depends_on: [api]
+    networks: [internal]
+
+  import-legacy:
+    build: ./backend
+    profiles: ["tools"]
+    entrypoint: ["/importlegacy"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:-sidenotes}
+      PGUSER: ${POSTGRES_USER:-sidenotes}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      LEGACY_CONTENT_DIR: /content/legacy-posts
+    volumes:
+      - ./content:/content:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks: [internal]
 
   caddy:
@@ -48,13 +73,15 @@ services:
       - caddy-data:/data
       - caddy-config:/config
     depends_on: [web, api]
-    networks: [internal]
+    networks: [internal, public]
 
 networks:
   internal:
     internal: true
+  public:
 
 volumes:
   postgres-data:
+  media-data:
   caddy-data:
   caddy-config:
